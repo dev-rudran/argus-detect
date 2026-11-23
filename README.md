@@ -45,6 +45,8 @@ report writers.
 - Suppression windows that are useful during tuning without deleting the rule.
 - Deterministic exit codes for CI and cron jobs.
 
+See [docs/QUICKSTART.md](docs/QUICKSTART.md) for a five-minute walkthrough.
+
 ## Installation
 
 Python 3.10 or newer is required.
