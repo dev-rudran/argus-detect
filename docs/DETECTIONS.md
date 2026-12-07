@@ -1,17 +1,17 @@
 # Detection catalogue
 
-The bundled pack contains 36 rules. They cover 48 techniques across 12 ATT&CK
+The bundled pack contains 37 rules. They cover 48 techniques across 12 ATT&CK
 tactics, and every catalogued technique has at least one rule.
 
 ```console
 $ argus rules validate
-36 rules valid
+37 rules valid
 $ argus rules lint
 
-36 rules checked, 0 error(s), 0 warning(s)
+37 rules checked, 0 error(s), 0 warning(s)
 $ argus attack-matrix
 argus 0.1.0 ATT&CK coverage
-36 rules cover 48/48 catalogued techniques (100.0%)
+37 rules cover 48/48 catalogued techniques (100.0%)
 ```
 
 Coverage is a statement about the rule pack, not about a specific host. Tune
@@ -58,6 +58,7 @@ production pipeline.
 | ARGUS-0034 | Bulk mailbox access | medium | mail/mailbox | 3 or more mailbox reads by one account in 5 minutes | T1114 |
 | ARGUS-0035 | Resource hijacking process started | high | linux/process | Known miner process names starting | T1496 |
 | ARGUS-0036 | Interactive su to root | low | linux/auth | Successful `su` to root | T1548, T1548.003 |
+| ARGUS-0037 | Direct write to /etc/passwd | critical | linux/auth | Editor, redirection, `sed -i`, `cp` or `mv` writing `/etc/passwd` directly | T1136, T1136.001, T1098 |
 
 The ATT&CK column lists techniques and sub-techniques. Tactic membership is
 derived from the built-in catalogue and is shown by `argus attack-matrix`.
@@ -86,7 +87,7 @@ than the 48 unique techniques in the catalogue.
 
 `examples/logs/attack/` is a single-host intrusion story: external brute force,
 a successful login, privileged discovery, credential access, persistence,
-defense evasion and a reverse shell. A scan of the directory fires all 36 rules
+defense evasion and a reverse shell. A scan of the directory fires all 37 rules
 and produces 43 alerts because several rules fire for more than one group.
 
 ```console
@@ -104,7 +105,7 @@ or above medium:
 ```console
 $ argus scan examples/logs/benign --min-severity medium --year 2026
 argus 0.1.0  detection report
-rules 36  |  events 88  |  files 3  |  malformed 0
+rules 37  |  events 88  |  files 3  |  malformed 0
 window 2026-11-03 03:00:01 .. 2026-11-06 17:30:11 UTC
 
 No alerts at or above medium.

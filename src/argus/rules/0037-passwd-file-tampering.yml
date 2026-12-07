@@ -1,0 +1,26 @@
+id: ARGUS-0037
+title: Direct write to /etc/passwd
+description: >
+  A command wrote to /etc/passwd directly with an editor, redirection, sed -i,
+  cp or mv instead of useradd, usermod or passwd. Editing the file by hand is
+  the classic way to add a UID 0 account or change an existing one without
+  touching the audited account-management tools.
+severity: critical
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection:
+    action: passwd_file_modified
+  condition: selection
+group_by: [user]
+tags:
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.t1136
+  - attack.t1136.001
+  - attack.t1098
+falsepositives:
+  - Configuration management rendering /etc/passwd through a templated edit.
+  - A system administrator fixing a corrupted password file by hand.
+  - A migration script merging accounts during an OS upgrade.

@@ -20,8 +20,8 @@ from argus.rules.loader import (
 
 def test_bundled_pack_loads_and_lints_clean():
     rules = load_rules(RULES_DIR)
-    assert len(rules) == 36
-    assert [rule.id for rule in rules] == [f"ARGUS-{index:04d}" for index in range(1, 37)]
+    assert len(rules) == 37
+    assert [rule.id for rule in rules] == [f"ARGUS-{index:04d}" for index in range(1, 38)]
     assert lint_rules(rules) == []
 
 

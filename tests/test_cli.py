@@ -67,7 +67,7 @@ def test_rules_list(capsys):
     assert code == 0
     assert "ARGUS-0001" in out
     assert "ARGUS-0036" in out
-    assert "36 rules from" in out
+    assert "37 rules from" in out
 
 
 def test_rules_show_and_explain(capsys):
@@ -94,10 +94,10 @@ def test_rules_show_unknown_rule_returns_two(capsys):
 def test_rules_lint_and_validate_bundled_pack(capsys):
     code, out, _ = run_cli(capsys, "rules", "lint", "--rules", str(RULES_DIR))
     assert code == 0
-    assert "36 rules checked, 0 error(s), 0 warning(s)" in out
+    assert "37 rules checked, 0 error(s), 0 warning(s)" in out
     code, out, _ = run_cli(capsys, "rules", "validate", "--rules", str(RULES_DIR))
     assert code == 0
-    assert out.strip() == "36 rules valid"
+    assert out.strip() == "37 rules valid"
 
 
 def test_rules_lint_and_validate_broken_pack(capsys, tmp_path):
@@ -114,7 +114,7 @@ def test_rules_lint_and_validate_broken_pack(capsys, tmp_path):
 def test_attack_matrix_text_and_output_file(capsys, tmp_path):
     code, out, _ = run_cli(capsys, "attack-matrix", "--rules", str(RULES_DIR))
     assert code == 0
-    assert "36 rules cover 48/48 catalogued techniques (100.0%)" in out
+    assert "37 rules cover 48/48 catalogued techniques (100.0%)" in out
     assert "T1110" in out
     target = tmp_path / "matrix.txt"
     code, out, _ = run_cli(capsys, "attack-matrix", "--rules", str(RULES_DIR), "-o", str(target))

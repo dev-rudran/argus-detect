@@ -199,7 +199,7 @@ def test_cli_attack_corpus_emits_sarif(capsys):
     doc = parse(captured.out)
     run = doc["runs"][0]
     assert len(run["results"]) == 43
-    assert len(run["tool"]["driver"]["rules"]) == 36
+    assert len(run["tool"]["driver"]["rules"]) == 37
     rule_ids = {rule["id"] for rule in run["tool"]["driver"]["rules"]}
     assert {result["ruleId"] for result in run["results"]} == {
         f"ARGUS-{index:04d}" for index in range(1, 37)
@@ -249,4 +249,4 @@ def test_cli_benign_scan_has_empty_results(capsys):
     doc = parse(captured.out)
     run = doc["runs"][0]
     assert run["results"] == []
-    assert len(run["tool"]["driver"]["rules"]) == 36
+    assert len(run["tool"]["driver"]["rules"]) == 37

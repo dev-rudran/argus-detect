@@ -122,6 +122,12 @@ _SECRET_RE = re.compile(
     r"\.docker/config\.json|\.kube/config|\.netrc|\.pgpass|\.env(?:\b|/))"
 )
 _SSH_KEY_RE = re.compile(r"authorized_keys|\.ssh/authorized_keys2")
+_PASSWD_WRITE_RE = re.compile(
+    r">>?\s*/etc/passwd\b|"
+    r"\b(?:vi|vim|nano|emacs|ed)\s+[^;&|]*/etc/passwd\b|"
+    r"\bsed\s+-i\b[^;&|]*/etc/passwd\b|"
+    r"\b(?:cp|mv)\s+\S+\s+/etc/passwd\b"
+)
 _HISTORY_RE = re.compile(
     r"\bhistory\s+-c\b|unset\s+HISTFILE|\.bash_history|HISTSIZE=0|HISTFILESIZE=0"
 )
@@ -196,6 +202,8 @@ def derive_command_actions(command: str) -> list[str]:
         _add(actions, "systemd_timer_persistence" if kind == "timer" else "systemd_persistence")
     if _SSH_KEY_RE.search(lower):
         _add(actions, "ssh_key_added")
+    if _PASSWD_WRITE_RE.search(lower):
+        _add(actions, "passwd_file_modified")
     if _SHADOW_RE.search(lower):
         _add(actions, "shadow_access")
     if _SECRET_RE.search(lower):

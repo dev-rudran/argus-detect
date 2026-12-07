@@ -141,10 +141,26 @@ def test_ssh_message_classification(line, actions):
         ("/usr/sbin/usermod -aG sudo svc", "group_member_added"),
         ("/usr/sbin/useradd eviltwin", "user_created"),
         ("/usr/bin/systemctl stop firewalld", "firewall_disabled"),
+        ("/bin/sh -c 'echo evil::0:0::/root:/bin/bash >> /etc/passwd'", "passwd_file_modified"),
+        ("/usr/bin/vi /etc/passwd", "passwd_file_modified"),
+        ("/bin/sed -i s/root/evil/ /etc/passwd", "passwd_file_modified"),
+        ("/bin/cp /tmp/passwd.bak /etc/passwd", "passwd_file_modified"),
     ],
 )
 def test_command_action_derivation(command, expected):
     assert expected in derive_command_actions(command)
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "/usr/bin/passwd deploy",
+        "/usr/sbin/useradd -m svc",
+        "/usr/bin/cat /etc/passwd",
+    ],
+)
+def test_passwd_file_modified_not_raised_by_normal_account_tools(command):
+    assert "passwd_file_modified" not in derive_command_actions(command)
 
 
 def test_sudo_classification_extracts_fields_and_shell_action():
