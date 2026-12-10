@@ -330,6 +330,36 @@ TECHNIQUES: dict[str, Technique] = {
             "defense-evasion",
             "Hiding activity using kernel or user-mode rootkit techniques.",
         ),
+        _tech(
+            "T1082",
+            "System Information Discovery",
+            "discovery",
+            "Collecting detailed information about the operating system and hardware.",
+        ),
+        _tech(
+            "T1033",
+            "System Owner/User Discovery",
+            "discovery",
+            "Identifying the primary user, currently logged in user, or users who have used a system.",
+        ),
+        _tech(
+            "T1057",
+            "Process Discovery",
+            "discovery",
+            "Enumerating processes running on a system.",
+        ),
+        _tech(
+            "T1087",
+            "Account Discovery",
+            "discovery",
+            "Enumerating accounts on a system or within an environment.",
+        ),
+        _tech(
+            "T1087.001",
+            "Local Account",
+            "discovery",
+            "Enumerating local system accounts, for example by reading /etc/passwd.",
+        ),
     )
 }
 

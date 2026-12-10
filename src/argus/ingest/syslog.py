@@ -147,6 +147,22 @@ _TMP_TRANSFER_RE = re.compile(
     r"\b(?:curl|wget)\b[^;&|]*(?:https?://)[^;&|]*(?:/tmp/|\.sh\b|\.elf\b|\.bin\b)"
 )
 _SHUTDOWN_RE = re.compile(r"\b(?:shutdown|reboot|halt|poweroff)\b")
+_RECON_RE = re.compile(
+    r"\b(?:whoami|hostnamectl|lscpu|lsblk|lastlog)\b|"
+    r"\bid\b|"
+    r"\buname\s+-a\b|"
+    r"\bip\s+a(?:ddr)?(?:\s+show)?\b|"
+    r"\bifconfig\b|"
+    r"\bnetstat\s+-\w+|"
+    r"\bss\s+-\w+|"
+    r"\bps\s+(?:aux|-ef)\b|"
+    r"\bsudo\s+-l\b|"
+    r"\bgetent\s+passwd\b|"
+    r"\bdpkg\s+-l\b|"
+    r"\brpm\s+-qa\b|"
+    r"\bcat\s+/etc/passwd\b|"
+    r"\bcat\s+/etc/group\b"
+)
 _GROUP_ADD_CMD_RE = re.compile(
     r"usermod\s+[^;&|]*-aG\s+(?P<group>[^\s]+)|gpasswd\s+-a\s+\S+\s+(?P<group2>[^\s]+)"
 )
@@ -224,6 +240,8 @@ def derive_command_actions(command: str) -> list[str]:
         _add(actions, "tool_transfer")
     if _SHUTDOWN_RE.search(lower):
         _add(actions, "system_shutdown")
+    if _RECON_RE.search(lower):
+        _add(actions, "recon_command")
     group_match = _GROUP_ADD_CMD_RE.search(text)
     if group_match:
         _add(actions, "group_member_added")

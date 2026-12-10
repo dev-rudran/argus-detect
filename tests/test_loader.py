@@ -20,14 +20,14 @@ from argus.rules.loader import (
 
 def test_bundled_pack_loads_and_lints_clean():
     rules = load_rules(RULES_DIR)
-    assert len(rules) == 37
-    assert [rule.id for rule in rules] == [f"ARGUS-{index:04d}" for index in range(1, 38)]
+    assert len(rules) == 38
+    assert [rule.id for rule in rules] == [f"ARGUS-{index:04d}" for index in range(1, 39)]
     assert lint_rules(rules) == []
 
 
 def test_bundled_pack_covers_the_attack_catalog():
     report = coverage(load_rules(RULES_DIR))
-    assert report.covered_count == report.catalog_count == 48
+    assert report.covered_count == report.catalog_count == 53
     assert report.percent == 100.0
 
 

@@ -10,6 +10,11 @@ and the project uses semantic versioning.
 - SARIF 2.1.0 report output (`--format sarif`), suitable for GitHub code
   scanning and other SARIF viewers, with deduplicated rule metadata, ATT&CK
   tags, stable fingerprints and bounded evidence locations.
+- ARGUS-0038: detects a burst of four or more distinct reconnaissance
+  commands (whoami, id, uname, ip/ifconfig, ps, netstat/ss, sudo -l,
+  getent passwd, dpkg/rpm listing, or a direct /etc/passwd or /etc/group
+  read) run by the same user within a minute, covering Discovery-tactic
+  techniques (T1082, T1033, T1057, T1087, T1087.001) that had no prior rule.
 
 ## [0.1.0] - 2026-11-15
 

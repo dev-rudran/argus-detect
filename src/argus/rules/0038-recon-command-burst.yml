@@ -1,0 +1,37 @@
+id: ARGUS-0038
+title: Burst of discovery commands by one user
+description: >
+  One user runs four or more distinct reconnaissance commands (whoami, id,
+  uname -a, ip/ifconfig, ps aux, netstat/ss, sudo -l, getent passwd,
+  dpkg -l/rpm -qa, or a direct /etc/passwd or /etc/group read) within a
+  minute. A single discovery command is routine administration; a rapid
+  sequence of several different ones is the signature of an attacker
+  fingerprinting a freshly compromised host before deciding what to do next.
+severity: medium
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection:
+    action: recon_command
+  condition: selection
+timeframe: 1m
+group_by: [user]
+threshold:
+  count: 4
+  op: gte
+  distinct: [command]
+tags:
+  - attack.discovery
+  - attack.t1082
+  - attack.t1033
+  - attack.t1057
+  - attack.t1087
+  - attack.t1087.001
+falsepositives:
+  - A system health check or monitoring agent script running several
+    discovery commands back to back on a schedule.
+  - An administrator debugging a host interactively who happens to run
+    several of these commands in quick succession.
+  - Configuration management (Ansible facts gathering, Puppet facter)
+    collecting host facts at the start of a run.

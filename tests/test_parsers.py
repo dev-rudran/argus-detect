@@ -163,6 +163,41 @@ def test_passwd_file_modified_not_raised_by_normal_account_tools(command):
     assert "passwd_file_modified" not in derive_command_actions(command)
 
 
+@pytest.mark.parametrize(
+    "command",
+    [
+        "/usr/bin/whoami",
+        "/usr/bin/id",
+        "/bin/uname -a",
+        "/sbin/ip a",
+        "/sbin/ifconfig",
+        "/bin/netstat -tulpn",
+        "/usr/bin/ss -tulpn",
+        "/bin/ps aux",
+        "/usr/bin/sudo -l",
+        "/usr/bin/getent passwd",
+        "/usr/bin/dpkg -l",
+        "/usr/bin/cat /etc/passwd",
+        "/usr/bin/cat /etc/group",
+    ],
+)
+def test_recon_command_detection(command):
+    assert "recon_command" in derive_command_actions(command)
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "/usr/bin/passwd deploy",
+        "/usr/sbin/useradd -m svc",
+        "/usr/bin/systemctl status nginx",
+        "/usr/bin/apt-get update",
+    ],
+)
+def test_recon_command_not_raised_by_normal_commands(command):
+    assert "recon_command" not in derive_command_actions(command)
+
+
 def test_sudo_classification_extracts_fields_and_shell_action():
     event = parse_syslog(
         "Nov 10 03:04:05 web01 sudo: deploy : TTY=pts/0 ; PWD=/home/deploy ; "

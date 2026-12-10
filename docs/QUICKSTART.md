@@ -25,7 +25,7 @@ fixture.
 $ argus scan examples/logs/attack --fail-on high
 ```
 
-You should see 43 alerts covering 37 rules, including SSH brute force, a
+You should see 44 alerts covering 38 rules, including SSH brute force, a
 successful login after failures, local account creation, cron persistence and a
 reverse shell. Exit code is `1` because `--fail-on high` was tripped.
 
