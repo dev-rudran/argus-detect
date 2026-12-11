@@ -198,12 +198,12 @@ def test_cli_attack_corpus_emits_sarif(capsys):
     assert code == 0
     doc = parse(captured.out)
     run = doc["runs"][0]
-    assert len(run["results"]) == 46
-    assert len(run["tool"]["driver"]["rules"]) == 39
+    assert len(run["results"]) == 47
+    assert len(run["tool"]["driver"]["rules"]) == 40
     rule_ids = {rule["id"] for rule in run["tool"]["driver"]["rules"]}
     assert {result["ruleId"] for result in run["results"]} == {
         f"ARGUS-{index:04d}" for index in range(1, 37)
-    } | {"ARGUS-0038", "ARGUS-0039"}
+    } | {"ARGUS-0038", "ARGUS-0039", "ARGUS-0040"}
     assert all(result["ruleId"] in rule_ids for result in run["results"])
     assert all(result["locations"] for result in run["results"])
 
@@ -228,7 +228,7 @@ def test_cli_sarif_writes_to_output_file(capsys, tmp_path):
     assert code == 0
     assert captured.out == ""
     doc = parse(target.read_text(encoding="utf-8"))
-    assert len(doc["runs"][0]["results"]) == 46
+    assert len(doc["runs"][0]["results"]) == 47
 
 
 def test_cli_benign_scan_has_empty_results(capsys):
@@ -249,4 +249,4 @@ def test_cli_benign_scan_has_empty_results(capsys):
     doc = parse(captured.out)
     run = doc["runs"][0]
     assert run["results"] == []
-    assert len(run["tool"]["driver"]["rules"]) == 39
+    assert len(run["tool"]["driver"]["rules"]) == 40

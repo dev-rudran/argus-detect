@@ -136,6 +136,18 @@ _PRELOAD_WRITE_RE = re.compile(
     r"\btee\s+(?:-a\s+)?/etc/ld\.so\.preload\b|"
     r"\bld_preload=\S+"
 )
+_SHELL_RC_FILES = (
+    r"(?:/etc/(?:profile|bash\.bashrc|bashrc|zshrc|zsh/zshrc|zprofile|zsh/zprofile|environment)"
+    r"|/etc/profile\.d/\S+"
+    r"|\S*/\.(?:bashrc|bash_profile|bash_login|bash_logout|profile|zshrc|zprofile|zshenv|zlogin))\b"
+)
+_SHELL_RC_RE = re.compile(
+    r">>?\s*" + _SHELL_RC_FILES + r"|"
+    r"\b(?:vi|vim|nano|emacs|ed)\s+[^;&|]*" + _SHELL_RC_FILES + r"|"
+    r"\bsed\s+-i\b[^;&|]*" + _SHELL_RC_FILES + r"|"
+    r"\b(?:cp|mv|ln\s+-s\w*)\s+\S+\s+" + _SHELL_RC_FILES + r"|"
+    r"\btee\s+(?:-a\s+)?" + _SHELL_RC_FILES
+)
 _HISTORY_RE = re.compile(
     r"\bhistory\s+-c\b|unset\s+HISTFILE|\.bash_history|HISTSIZE=0|HISTFILESIZE=0"
 )
@@ -230,6 +242,8 @@ def derive_command_actions(command: str) -> list[str]:
         _add(actions, "passwd_file_modified")
     if _PRELOAD_WRITE_RE.search(lower):
         _add(actions, "ld_preload_hijack")
+    if _SHELL_RC_RE.search(lower):
+        _add(actions, "shell_rc_modified")
     if _SHADOW_RE.search(lower):
         _add(actions, "shadow_access")
     if _SECRET_RE.search(lower):

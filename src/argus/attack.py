@@ -343,6 +343,18 @@ TECHNIQUES: dict[str, Technique] = {
             "Abusing LD_PRELOAD or /etc/ld.so.preload to load a malicious shared library.",
         ),
         _tech(
+            "T1546",
+            "Event Triggered Execution",
+            "persistence",
+            "Establishing persistence through system mechanisms that trigger execution on events.",
+        ),
+        _tech(
+            "T1546.004",
+            "Unix Shell Configuration Modification",
+            "persistence",
+            "Adding commands to shell startup files such as .bashrc or /etc/profile.",
+        ),
+        _tech(
             "T1082",
             "System Information Discovery",
             "discovery",

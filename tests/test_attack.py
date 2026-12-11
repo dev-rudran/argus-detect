@@ -27,8 +27,8 @@ def test_techniques_for_tags_preserves_order_and_ignores_tactics():
 def test_coverage_counts_rules_and_techniques():
     rules = load_rules(RULES_DIR)
     report = coverage(rules)
-    assert report.catalog_count == len(TECHNIQUES) == 55
-    assert report.covered_count == 55
+    assert report.catalog_count == len(TECHNIQUES) == 57
+    assert report.covered_count == 57
     assert report.percent == 100.0
     assert "ARGUS-0001" in report.rule_ids_by_technique["T1110"]
     assert report.heat("T1110") >= 3

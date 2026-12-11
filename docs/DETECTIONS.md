@@ -1,17 +1,17 @@
 # Detection catalogue
 
-The bundled pack contains 39 rules. They cover 55 techniques across 12 ATT&CK
+The bundled pack contains 40 rules. They cover 57 techniques across 12 ATT&CK
 tactics, and every catalogued technique has at least one rule.
 
 ```console
 $ argus rules validate
-39 rules valid
+40 rules valid
 $ argus rules lint
 
-39 rules checked, 0 error(s), 0 warning(s)
+40 rules checked, 0 error(s), 0 warning(s)
 $ argus attack-matrix
 argus 0.1.0 ATT&CK coverage
-39 rules cover 55/55 catalogued techniques (100.0%)
+40 rules cover 57/57 catalogued techniques (100.0%)
 ```
 
 Coverage is a statement about the rule pack, not about a specific host. Tune
@@ -61,6 +61,7 @@ production pipeline.
 | ARGUS-0037 | Direct write to /etc/passwd | critical | linux/auth | Editor, redirection, `sed -i`, `cp` or `mv` writing `/etc/passwd` directly | T1136, T1136.001, T1098 |
 | ARGUS-0038 | Burst of discovery commands by one user | medium | linux/auth | Four or more distinct recon commands (whoami, id, uname, ip/ifconfig, ps, netstat/ss, sudo -l, getent passwd, dpkg/rpm, /etc/passwd or /etc/group read) in one minute | T1082, T1033, T1057, T1087, T1087.001 |
 | ARGUS-0039 | Dynamic linker preload hijack | high | linux/auth | Write to `/etc/ld.so.preload` (redirect, tee, editor, `sed -i`, cp/mv/ln) or a command run with `LD_PRELOAD=` | T1574, T1574.006 |
+| ARGUS-0040 | Shell startup file modified | medium | linux/auth | Write to `/etc/profile`, `/etc/profile.d/*`, `/etc/bash.bashrc` or a user `.bashrc`/`.bash_profile`/`.zshrc` (redirect, tee, editor, `sed -i`, cp/mv/ln) | T1546, T1546.004 |
 
 The ATT&CK column lists techniques and sub-techniques. Tactic membership is
 derived from the built-in catalogue and is shown by `argus attack-matrix`.
@@ -83,14 +84,14 @@ derived from the built-in catalogue and is shown by `argus attack-matrix`.
 | Impact | 4 | 4 |
 
 Techniques can belong to more than one tactic, so the tactic totals are larger
-than the 55 unique techniques in the catalogue.
+than the 57 unique techniques in the catalogue.
 
 ## Example corpus
 
 `examples/logs/attack/` is a single-host intrusion story: external brute force,
 a successful login, privileged discovery, credential access, persistence,
-defense evasion and a reverse shell. A scan of the directory fires all 39 rules
-and produces 46 alerts because several rules fire for more than one group.
+defense evasion and a reverse shell. A scan of the directory fires all 40 rules
+and produces 47 alerts because several rules fire for more than one group.
 
 ```console
 $ argus scan examples/logs/attack --format jsonl --min-severity informational --year 2026 | wc -l
@@ -107,7 +108,7 @@ or above medium:
 ```console
 $ argus scan examples/logs/benign --min-severity medium --year 2026
 argus 0.1.0  detection report
-rules 39  |  events 88  |  files 3  |  malformed 0
+rules 40  |  events 88  |  files 3  |  malformed 0
 window 2026-11-03 03:00:01 .. 2026-11-06 17:30:11 UTC
 
 No alerts at or above medium.

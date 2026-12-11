@@ -1,0 +1,24 @@
+id: ARGUS-0040
+title: Shell startup file modified
+description: >
+  A command wrote to a shell startup file such as /etc/profile, a script in
+  /etc/profile.d, /etc/bash.bashrc or a user's .bashrc, .bash_profile or
+  .zshrc. Commands appended there run every time a shell starts, which
+  attackers use for persistence and to plant reverse shells or aliases.
+severity: medium
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection:
+    action: shell_rc_modified
+  condition: selection
+group_by: [user]
+tags:
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.t1546
+  - attack.t1546.004
+falsepositives:
+  - Administrators or configuration management editing shell profiles under sudo.
+  - Package installs that drop scripts into /etc/profile.d.

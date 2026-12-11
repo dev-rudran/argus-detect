@@ -18,6 +18,9 @@ and the project uses semantic versioning.
 - ARGUS-0039: detects writes to /etc/ld.so.preload and commands run with
   LD_PRELOAD set, the dynamic linker hijack used by userland rootkits
   (T1574, T1574.006).
+- ARGUS-0040: detects writes to shell startup files (/etc/profile,
+  /etc/profile.d, bashrc, bash_profile, zshrc) used for persistence
+  (T1546, T1546.004).
 
 ## [0.1.0] - 2026-11-15
 
