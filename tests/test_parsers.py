@@ -145,10 +145,27 @@ def test_ssh_message_classification(line, actions):
         ("/usr/bin/vi /etc/passwd", "passwd_file_modified"),
         ("/bin/sed -i s/root/evil/ /etc/passwd", "passwd_file_modified"),
         ("/bin/cp /tmp/passwd.bak /etc/passwd", "passwd_file_modified"),
+        ("/bin/sh -c 'echo /usr/lib/libhide.so > /etc/ld.so.preload'", "ld_preload_hijack"),
+        ("/usr/bin/tee -a /etc/ld.so.preload", "ld_preload_hijack"),
+        ("/usr/bin/vim /etc/ld.so.preload", "ld_preload_hijack"),
+        ("/bin/mv /tmp/x /etc/ld.so.preload", "ld_preload_hijack"),
+        ("/usr/bin/env LD_PRELOAD=/tmp/evil.so /usr/bin/passwd", "ld_preload_hijack"),
     ],
 )
 def test_command_action_derivation(command, expected):
     assert expected in derive_command_actions(command)
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "/usr/bin/cat /etc/ld.so.preload",
+        "/sbin/ldconfig",
+        "/usr/bin/ls -l /etc/ld.so.conf.d",
+    ],
+)
+def test_ld_preload_hijack_not_raised_by_reads(command):
+    assert "ld_preload_hijack" not in derive_command_actions(command)
 
 
 @pytest.mark.parametrize(

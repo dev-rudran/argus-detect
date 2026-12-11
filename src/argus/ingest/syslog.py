@@ -128,6 +128,14 @@ _PASSWD_WRITE_RE = re.compile(
     r"\bsed\s+-i\b[^;&|]*/etc/passwd\b|"
     r"\b(?:cp|mv)\s+\S+\s+/etc/passwd\b"
 )
+_PRELOAD_WRITE_RE = re.compile(
+    r">>?\s*/etc/ld\.so\.preload\b|"
+    r"\b(?:vi|vim|nano|emacs|ed)\s+[^;&|]*/etc/ld\.so\.preload\b|"
+    r"\bsed\s+-i\b[^;&|]*/etc/ld\.so\.preload\b|"
+    r"\b(?:cp|mv|ln\s+-s\w*)\s+\S+\s+/etc/ld\.so\.preload\b|"
+    r"\btee\s+(?:-a\s+)?/etc/ld\.so\.preload\b|"
+    r"\bld_preload=\S+"
+)
 _HISTORY_RE = re.compile(
     r"\bhistory\s+-c\b|unset\s+HISTFILE|\.bash_history|HISTSIZE=0|HISTFILESIZE=0"
 )
@@ -220,6 +228,8 @@ def derive_command_actions(command: str) -> list[str]:
         _add(actions, "ssh_key_added")
     if _PASSWD_WRITE_RE.search(lower):
         _add(actions, "passwd_file_modified")
+    if _PRELOAD_WRITE_RE.search(lower):
+        _add(actions, "ld_preload_hijack")
     if _SHADOW_RE.search(lower):
         _add(actions, "shadow_access")
     if _SECRET_RE.search(lower):

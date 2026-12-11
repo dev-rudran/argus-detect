@@ -331,6 +331,18 @@ TECHNIQUES: dict[str, Technique] = {
             "Hiding activity using kernel or user-mode rootkit techniques.",
         ),
         _tech(
+            "T1574",
+            "Hijack Execution Flow",
+            "persistence",
+            "Hijacking the way the operating system runs programs to execute malicious payloads.",
+        ),
+        _tech(
+            "T1574.006",
+            "Dynamic Linker Hijacking",
+            "persistence",
+            "Abusing LD_PRELOAD or /etc/ld.so.preload to load a malicious shared library.",
+        ),
+        _tech(
             "T1082",
             "System Information Discovery",
             "discovery",

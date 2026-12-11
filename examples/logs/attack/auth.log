@@ -52,4 +52,5 @@
 2026-11-10T03:11:12.222000+00:00 web01 sudo: deploy : TTY=pts/0 ; PWD=*** ; USER=root ; COMMAND=/usr/bin/id
 2026-11-10T03:11:22.333000+00:00 web01 sudo: deploy : TTY=pts/0 ; PWD=*** ; USER=root ; COMMAND=/bin/uname -a
 2026-11-10T03:11:32.444000+00:00 web01 sudo: deploy : TTY=pts/0 ; PWD=*** ; USER=root ; COMMAND=/sbin/ip a
+2026-11-10T03:11:42.555000+00:00 web01 sudo: deploy : TTY=pts/0 ; PWD=*** ; USER=root ; COMMAND=/bin/sh -c echo /usr/lib/x86_64-linux-gnu/libselinux.so.3 >> /etc/ld.so.preload
 2026-11-10T03:55:01.760000+00:00 web01 sshd[2399]: pam_unix(sshd:session): session closed for user deploy

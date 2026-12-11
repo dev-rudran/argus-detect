@@ -67,7 +67,7 @@ def test_rules_list(capsys):
     assert code == 0
     assert "ARGUS-0001" in out
     assert "ARGUS-0036" in out
-    assert "38 rules from" in out
+    assert "39 rules from" in out
 
 
 def test_rules_show_and_explain(capsys):
@@ -94,10 +94,10 @@ def test_rules_show_unknown_rule_returns_two(capsys):
 def test_rules_lint_and_validate_bundled_pack(capsys):
     code, out, _ = run_cli(capsys, "rules", "lint", "--rules", str(RULES_DIR))
     assert code == 0
-    assert "38 rules checked, 0 error(s), 0 warning(s)" in out
+    assert "39 rules checked, 0 error(s), 0 warning(s)" in out
     code, out, _ = run_cli(capsys, "rules", "validate", "--rules", str(RULES_DIR))
     assert code == 0
-    assert out.strip() == "38 rules valid"
+    assert out.strip() == "39 rules valid"
 
 
 def test_rules_lint_and_validate_broken_pack(capsys, tmp_path):
@@ -114,7 +114,7 @@ def test_rules_lint_and_validate_broken_pack(capsys, tmp_path):
 def test_attack_matrix_text_and_output_file(capsys, tmp_path):
     code, out, _ = run_cli(capsys, "attack-matrix", "--rules", str(RULES_DIR))
     assert code == 0
-    assert "38 rules cover 53/53 catalogued techniques (100.0%)" in out
+    assert "39 rules cover 55/55 catalogued techniques (100.0%)" in out
     assert "T1110" in out
     target = tmp_path / "matrix.txt"
     code, out, _ = run_cli(capsys, "attack-matrix", "--rules", str(RULES_DIR), "-o", str(target))
@@ -139,7 +139,7 @@ def test_attack_matrix_html(capsys, tmp_path):
     assert out == ""
     html = target.read_text(encoding="utf-8")
     assert html.startswith("<!doctype html>")
-    assert "53 of 53 catalogued techniques" in html
+    assert "55 of 55 catalogued techniques" in html
     assert "<script" not in html
 
 
@@ -167,7 +167,7 @@ def test_attack_corpus_fires_every_bundled_rule(capsys):
     assert code == 0
     assert {record["rule_id"] for record in records} == {
         f"ARGUS-{index:04d}" for index in range(1, 37)
-    } | {"ARGUS-0038"}
+    } | {"ARGUS-0038", "ARGUS-0039"}
     assert len(records) > 36
 
 

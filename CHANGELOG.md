@@ -15,6 +15,9 @@ and the project uses semantic versioning.
   getent passwd, dpkg/rpm listing, or a direct /etc/passwd or /etc/group
   read) run by the same user within a minute, covering Discovery-tactic
   techniques (T1082, T1033, T1057, T1087, T1087.001) that had no prior rule.
+- ARGUS-0039: detects writes to /etc/ld.so.preload and commands run with
+  LD_PRELOAD set, the dynamic linker hijack used by userland rootkits
+  (T1574, T1574.006).
 
 ## [0.1.0] - 2026-11-15
 

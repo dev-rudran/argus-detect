@@ -36,7 +36,7 @@ report writers.
   recursively, and malformed lines are counted instead of aborting the scan.
 - Four input formats with automatic detection: OpenSSH auth logs, RFC 3164 and
   RFC 5424 syslog, JSON-lines, and Linux auditd records.
-- 38 bundled rules across 53 ATT&CK techniques, with sliding-window
+- 39 bundled rules across 55 ATT&CK techniques, with sliding-window
   thresholds, distinct-value thresholds and two-stage sequences.
 - Console, JSON-lines, Markdown, fully standalone HTML reports, and SARIF 2.1.0
   for GitHub code scanning or any SARIF viewer.
@@ -72,7 +72,7 @@ under `examples/logs/`.
 ```console
 $ argus scan examples/logs/benign --min-severity medium --stats --year 2026
 argus 0.1.0  detection report
-rules 38  |  events 88  |  files 3  |  malformed 0
+rules 39  |  events 88  |  files 3  |  malformed 0
 window 2026-11-03 03:00:01 .. 2026-11-06 17:30:11 UTC
 
 No alerts at or above medium.
@@ -94,7 +94,7 @@ deterministic for this corpus.
 ```console
 $ argus scan examples/logs/attack --min-severity critical --year 2026
 argus 0.1.0  detection report
-rules 38  |  events 112  |  files 5  |  malformed 0
+rules 39  |  events 113  |  files 5  |  malformed 0
 window 2026-11-10 01:50:00 .. 2026-11-10 03:55:01 UTC
 
 CRITICAL  ARGUS-0004  SSH login succeeds after repeated failures
@@ -132,7 +132,7 @@ Summary
     web01  x3
 ```
 
-A full scan of the same corpus emits 44 alerts and exercises all 38 rules.
+A full scan of the same corpus emits 46 alerts and exercises all 39 rules.
 The scenario is documented in [examples/scenario-breach.md](examples/scenario-breach.md).
 
 ## Commands
@@ -302,9 +302,9 @@ ATT&CK mapping are listed in [docs/DETECTIONS.md](docs/DETECTIONS.md).
 ```console
 $ argus rules lint
 
-38 rules checked, 0 error(s), 0 warning(s)
+39 rules checked, 0 error(s), 0 warning(s)
 $ argus rules validate
-38 rules valid
+39 rules valid
 ```
 
 `rules lint` prints warnings as well as errors and exits 1 only for errors.
@@ -344,7 +344,7 @@ False positives
 ```console
 $ argus attack-matrix
 argus 0.1.0 ATT&CK coverage
-38 rules cover 53/53 catalogued techniques (100.0%)
+39 rules cover 55/55 catalogued techniques (100.0%)
 
 Initial Access (4/4)
   T1078      Valid Accounts                                   ARGUS-0004, ARGUS-0005
@@ -422,7 +422,7 @@ src/argus/
   attack.py          ATT&CK catalogue and coverage
   ingest/            sshd, syslog, JSON-lines and auditd parsers
   report/            console, JSON-lines, Markdown, HTML and SARIF writers
-  rules/             38 bundled YAML rules, loader, condition parser
+  rules/             39 bundled YAML rules, loader, condition parser
 examples/logs/       benign and attack corpora
 tests/               unit and integration tests
 docs/                rule authoring, detection catalogue and banner

@@ -164,7 +164,7 @@ def test_attack_matrix_html_and_cli_text():
     rules = load_rules(RULES_DIR)
     html = render_attack_matrix_html(rules)
     assert "ATT&amp;CK coverage" in html
-    assert "53 of 53 catalogued techniques" in html
+    assert "55 of 55 catalogued techniques" in html
     assert "Credential Access" in html
     assert "T1110" in html
     assert "<script" not in html

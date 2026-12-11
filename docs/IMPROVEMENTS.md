@@ -8,7 +8,7 @@ Captured 2026-11-23. Priorities: **P1** correctness/security, **P2** capability,
 - **Strict typing.** Add `src/argus/py.typed`, `[tool.mypy]` with `strict = true`,
   and a CI step. Definition of done: `mypy src` is clean.
 - **Python 3.14 in CI.** Add `"3.14"` to the matrix; verify the attack corpus
-  still produces the same 44 alerts.
+  still produces the same 46 alerts.
 - **Rule test harness.** Add `argus rules test --fixtures DIR` that runs each rule
   against paired positive/negative log snippets and reports precision failures.
   Rules without fixtures should warn, not fail. This is the main gap between

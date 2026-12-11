@@ -1,0 +1,25 @@
+id: ARGUS-0039
+title: Dynamic linker preload hijack
+description: >
+  A command wrote to /etc/ld.so.preload or ran a program with LD_PRELOAD set.
+  Any library listed in /etc/ld.so.preload is loaded into every dynamically
+  linked process, which userland rootkits such as Azazel, Jynx and Symbiote
+  use for persistence, credential theft and hiding files and processes.
+severity: high
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection:
+    action: ld_preload_hijack
+  condition: selection
+group_by: [user]
+tags:
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.defense_evasion
+  - attack.t1574
+  - attack.t1574.006
+falsepositives:
+  - Memory allocators or profilers (jemalloc, tcmalloc, libfaketime) configured system wide.
+  - Developers debugging a program with LD_PRELOAD under sudo.
